@@ -1,144 +1,68 @@
-# AIC4 ORTrack Submission
+# ORTrack — AIC4 Hackathon Submission
 
-Official submission repository for the MTC-AIC4 Efficient Aerial Single-Object Tracking Challenge.
-
-This repository contains a Google Colab inference pipeline based on the ORTrack tracker with a DeiT-Tiny backbone.
+My solution for the **AIC4 Hackathon** object tracking competition, using **ORTrack** with a DeiT-Tiny ViT backbone, adapted to run fully in Google Colab.
 
 ---
 
-# Method
+## Repository Structure
 
-- Tracker: ORTrack
-- Backbone: DeiT-Tiny (`deit_tiny_patch16_224`)
-- Checkpoint: `ORTrack_ep0300.pth.tar`
-
-The submission performs online single-object tracking on UAV aerial video sequences.
-
-No additional training was performed during the competition phase.
-
----
-
-# Repository Structure
-
-```text
-AIC4-ORTrack/
-├── ORTrack.ipynb
+```
+.
+├── ORTrack.ipynb   # Full pipeline: setup, inference, submission generation
 └── README.md
 ```
 
 ---
 
-# Dataset Structure
+## Pretrained Weights
 
-The dataset should follow the official competition format:
+Download the pretrained checkpoint and place it in your Google Drive:
 
-```text
-dataset/
-├── dataset1/
-├── dataset2/
-├── dataset3/
-├── metadata/
-│   ├── contestant_manifest.json
-│   └── sample_submission.csv
+**[⬇ Download ORTrack_ep0300.pth.tar](https://drive.google.com/file/d/1jeUE9ba5uT8AX2GgYAGY4vxZWYMm_Ywb/view?usp=drive_link)**
+
+The notebook expects it at:
+
 ```
-
-Each sequence contains:
-
-```text
-<dataset>/<sequence_name>/
-    <sequence_name>.mp4
-    annotation.txt
+MyDrive/Copy of ORTrack_ep0300.pth.tar
 ```
 
 ---
 
-# Running on Google Colab
+## How to Run
 
-## 1. Open Google Colab
+> **Requirements:** Google Colab with a GPU runtime (T4 or better recommended)
 
-Create a new Google Colab notebook and enable GPU runtime:
+1. Open `ORTrack.ipynb` in Google Colab
+2. Set the runtime to **GPU** → Runtime > Change runtime type > T4 GPU
+3. Mount your Google Drive when prompted
+4. Run all cells in order
 
-```text
-Runtime -> Change runtime type -> GPU
-```
-
----
-
-## 2. Clone Repository
-
-```bash
-!git clone https://github.com/YOUR_USERNAME/AIC4-ORTrack.git
-%cd AIC4-ORTrack
-```
+The notebook will automatically:
+- Clone the [ORTrack repo](https://github.com/wuyou3474/ORTrack) and install all dependencies
+- Load the pretrained checkpoint from your Drive
+- Run inference across all competition datasets
+- Save the final submission to `/content/predictions_fixed_id.csv`
 
 ---
 
-## 3. Upload Dataset
+## Dataset Structure
 
-Upload the official competition dataset to:
+After extracting `contest_release.zip` from your Drive, the notebook expects:
 
-```text
+```
 /content/dataset/
+├── dataset1/
+│   └── <video_folder>/
+│       ├── <video>.mp4
+│       └── annotation.txt    ← single line: x y w h (initial bounding box)
+├── dataset2/ ... dataset5/
+└── metadata/
+    └── sample_submission.csv
 ```
 
 ---
 
-## 4. Download Checkpoint
+## Credits
 
-Download the pretrained checkpoint from:
-
-https://drive.google.com/file/d/1jeUE9ba5uT8AX2GgYAGY4vxZWYMm_Ywb/view?usp=drive_link
-
-Then place the file at:
-
-```text
-/content/ORTrack/output/checkpoints/train/ortrack/deit_tiny_patch16_224/ortrack_deit_tiny.pth.tar
-```
-
----
-
-## 5. Open the Notebook
-
-Open:
-
-```text
-ORTrack.ipynb
-```
-
-and run all cells sequentially.
-
----
-
-# Output
-
-The notebook generates:
-
-```text
-predictions.csv
-```
-
-following the official competition submission format:
-
-```csv
-id,x,y,w,h
-dataset2/basketball_player1_0,123,55,42,38
-dataset2/basketball_player1_1,125,57,41,39
-...
-```
-
----
-
-# Notes
-
-- Online-only tracking is used.
-- No future frame access is used.
-- The tracker is initialized using the first-frame bounding box.
-- The repository is intended for reproducible inference on Google Colab.
-
----
-
-# Acknowledgment
-
-This repository builds upon the original ORTrack implementation:
-
-https://github.com/wuyou3474/ORTrack
+- **ORTrack** — [wuyou3474/ORTrack](https://github.com/wuyou3474/ORTrack)
+- Competition: **AIC4 Hackathon**
