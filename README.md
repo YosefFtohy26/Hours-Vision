@@ -37,7 +37,7 @@ MyDrive/Copy of ORTrack_ep0300.pth.tar
 3. Mount your Google Drive when prompted
 4. Run all cells in order
 5. Ensure `weights_only=False` in `torch.load` method, you will find in the `ORTrack/lib/test/tracker/ortrack.py`.
-Must be as:
+Must be as (Approximately line 23):
 ```python
 network.load_state_dict(torch.load(self.params.checkpoint, map_location='cpu', weights_only=False)['net'], strict=True)`
 ```
