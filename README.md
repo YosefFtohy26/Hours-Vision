@@ -36,6 +36,11 @@ MyDrive/Copy of ORTrack_ep0300.pth.tar
 2. Set the runtime to **GPU** → Runtime > Change runtime type > T4 GPU
 3. Mount your Google Drive when prompted
 4. Run all cells in order
+5. Ensure `weights_only=False` in `torch.load` method, you will find in the `ORTrack/lib/test/tracker/ortrack.py`.
+Must be as:
+```python
+network.load_state_dict(torch.load(self.params.checkpoint, map_location='cpu', weights_only=False)['net'], strict=True)`
+```
 
 The notebook will automatically:
 - Clone the [ORTrack repo](https://github.com/wuyou3474/ORTrack) and install all dependencies
